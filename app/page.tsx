@@ -1,6 +1,6 @@
 import clsx from 'clsx'
-import { formatDate } from 'lib/formatDate'
-import { getAllArticles } from 'lib/getAllArticles'
+import { formatDate } from '@/lib/formatDate'
+import { getAllArticles } from '@/lib/getAllArticles'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'

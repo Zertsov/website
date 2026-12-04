@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import Link from 'next/link'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, ElementType, ReactNode } from 'react'
 
 function ChevronRightIcon(props: ComponentProps<'svg'>) {
   return (
@@ -16,7 +16,7 @@ function ChevronRightIcon(props: ComponentProps<'svg'>) {
 }
 
 type CardProps = {
-  as?: keyof JSX.IntrinsicElements
+  as?: ElementType
   className?: string
   children: ReactNode
 }
@@ -55,7 +55,7 @@ Card.Title = function CardTitle({
   href,
   children,
 }: {
-  as?: keyof JSX.IntrinsicElements
+  as?: ElementType
   href?: string
   children: ReactNode
 }) {
@@ -97,7 +97,7 @@ Card.Eyebrow = function CardEyebrow({
   children,
   ...props
 }: {
-  as?: keyof JSX.IntrinsicElements
+  as?: ElementType
   decorate?: boolean
   className?: string
   children: ReactNode

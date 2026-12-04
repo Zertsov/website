@@ -1,8 +1,8 @@
 'use client'
 
-import { formatDate } from 'lib/formatDate'
+import { formatDate } from '@/lib/formatDate'
 
-import type { ArticleMeta } from 'lib/getAllArticles'
+import type { ArticleMeta } from '@/lib/getAllArticles'
 import { useId, useMemo, useState } from 'react'
 
 import { Card } from '@/components/Card'

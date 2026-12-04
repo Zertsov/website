@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import React, { useEffect, useRef } from 'react'
 
 function usePrevious<T>(value: T): T | undefined {
-  const ref = useRef<T>()
+  const ref = useRef<T | undefined>(undefined)
 
   useEffect(() => {
     ref.current = value
@@ -23,7 +23,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     <>
       {typeof children === 'object' && children !== null && 'type' in children
         ? // If children is a React element, clone it with the previousPathname prop
-          React.cloneElement(children as React.ReactElement, {
+          React.cloneElement(children as React.ReactElement<{ previousPathname?: string }>, {
             previousPathname,
           })
         : // Otherwise, just render children as-is

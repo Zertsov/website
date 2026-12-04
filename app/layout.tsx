@@ -5,7 +5,6 @@ import { ClientLayout } from '@/components/ClientLayout'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import '@/styles/tailwind.css'
-import 'focus-visible'
 
 export const metadata: Metadata = {
   title: {

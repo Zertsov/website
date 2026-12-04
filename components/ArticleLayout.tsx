@@ -1,5 +1,5 @@
 'use client'
-import { formatDate } from 'lib/formatDate'
+import { formatDate } from '@/lib/formatDate'
 import type { Metadata } from 'next'
 import { useRouter } from 'next/navigation'
 import type { ComponentProps, ReactNode } from 'react'
