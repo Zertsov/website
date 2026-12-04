@@ -267,3 +267,9 @@ allowed in.
 
 Registration was never really about paperwork. It was about the server knowing who the client is.
 CIMD keeps that, and drops the paperwork.
+
+**Or skip the hard parts.** If Clerk is the authorization server for your app or MCP server, none of
+the server-side work above is yours to do. I built CIMD support into Clerk, so the careful fetching,
+the caching, the loopback rules, and the "who gets in" setting are already there. The
+[docs](https://clerk.com/docs/guides/configure/auth-strategies/oauth/client-id-metadata-documents)
+show how to set it up.
