@@ -1,35 +1,44 @@
 import clsx from 'clsx'
 import Link from 'next/link'
 import type { ComponentProps } from 'react'
+import { type Tone, toneClass } from '@/components/tone'
 
-const variantStyles = {
-  primary:
-    'bg-zinc-800 font-semibold text-zinc-100 hover:bg-zinc-700 active:bg-zinc-800 active:text-zinc-100/70 dark:bg-zinc-700 dark:hover:bg-zinc-600 dark:active:bg-zinc-700 dark:active:text-zinc-100/70',
-  secondary:
-    'bg-zinc-50 font-medium text-zinc-900 hover:bg-zinc-100 active:bg-zinc-100 active:text-zinc-900/60 dark:bg-zinc-800/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:active:bg-zinc-800/50 dark:active:text-zinc-50/70',
-} as const
+type ButtonStyleProps = {
+  /** `primary` fills with the tone (default brand). Use one per view. */
+  variant?: 'default' | 'primary' | 'ghost'
+  size?: 'sm' | 'md' | 'lg'
+  tone?: Tone
+  /** Square button for a single icon. Give it an `aria-label`. */
+  icon?: boolean
+}
 
-type ButtonProps = {
-  variant?: keyof typeof variantStyles
-  className?: string
-  href?: string
-} & (ComponentProps<typeof Link> | ComponentProps<'button'>)
+type ButtonProps = ButtonStyleProps &
+  (
+    | ({ href: string } & Omit<ComponentProps<typeof Link>, 'href'>)
+    | ({ href?: undefined } & ComponentProps<'button'>)
+  )
 
 export function Button({
-  variant = 'primary',
+  variant = 'default',
+  size = 'md',
+  tone,
+  icon = false,
   className,
-  href,
   ...props
 }: ButtonProps) {
-  className = clsx(
-    'inline-flex items-center gap-2 justify-center rounded-md py-2 px-3 text-sm outline-offset-2 transition active:transition-none',
-    variantStyles[variant],
+  const classes = clsx(
+    'vz-btn',
+    `vz-btn-${variant}`,
+    size !== 'md' && `vz-btn-${size}`,
+    icon && 'vz-btn-icon',
+    toneClass(tone),
     className
   )
 
-  if (href) {
-    return <Link href={href} className={className} {...(props as any)} />
+  if (props.href !== undefined) {
+    return <Link {...props} className={classes} />
   }
 
-  return <button className={className} {...(props as any)} />
+  const { type = 'button', ...buttonProps } = props
+  return <button type={type} {...buttonProps} className={classes} />
 }

@@ -1,0 +1,153 @@
+/* voz.dev components. Mirrors components/bundle.css in the design system artifact. */
+@layer components {
+  .vz-tone-tangerine { --tone: var(--tangerine); }
+  .vz-tone-lemon { --tone: var(--lemon); }
+  .vz-tone-lime { --tone: var(--lime); }
+  .vz-tone-sky { --tone: var(--sky); }
+  .vz-tone-bubblegum { --tone: var(--bubblegum); }
+  .vz-tone-mint { --tone: var(--mint); }
+
+  .vz-grid-bg {
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .vz-hatch {
+    background-image: repeating-linear-gradient(-45deg, transparent 0 10px, var(--hatch) 10px 12px);
+  }
+
+  /* Button */
+  .vz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: --spacing(2);
+    height: 40px;
+    padding: 0 --spacing(4);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--surface);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 90ms var(--ease-press), box-shadow 90ms var(--ease-press),
+      background-color 150ms var(--ease-press);
+  }
+  .vz-btn:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-md); }
+  .vz-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+  .vz-btn-primary { background: var(--tone, var(--brand)); color: var(--on-accent); }
+  .vz-btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .vz-btn-ghost:hover { background: var(--hover); transform: none; box-shadow: none; }
+  .vz-btn-ghost:active { transform: translate(1px, 1px); }
+  .vz-btn-ghost[aria-current="page"] { background: var(--ink); color: var(--paper); }
+  .vz-btn-sm { height: 32px; padding: 0 --spacing(3); font-size: 13px; }
+  .vz-btn-lg { height: 48px; padding: 0 --spacing(6); font-size: 17px; }
+  .vz-btn-icon { width: 40px; padding: 0; }
+  .vz-btn-icon.vz-btn-sm { width: 32px; }
+  .vz-btn:disabled,
+  .vz-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* Card */
+  .vz-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    background: var(--surface);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: transform 90ms var(--ease-press), box-shadow 90ms var(--ease-press);
+  }
+  .vz-card-band { height: 12px; flex: none; background: var(--tone, var(--paper-2)); border-bottom: var(--border-width) solid var(--line); }
+  .vz-card-body { display: grid; gap: --spacing(2); padding: --spacing(6); }
+  .vz-card-eyebrow { color: var(--ink-3); }
+  .vz-card-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .vz-card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: --spacing(2); padding-top: --spacing(2); }
+  /* The title link stretches over the whole card. */
+  .vz-card-link { color: inherit; text-decoration: none; }
+  .vz-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .vz-card-link:focus-visible { outline: none; }
+  .vz-card:has(.vz-card-link:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .vz-card:has(.vz-card-link):hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+  .vz-card:has(.vz-card-link):active { transform: translate(3px, 3px); box-shadow: var(--shadow-xs); }
+
+  /* Chip */
+  .vz-chip {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: --spacing(1);
+    height: 26px;
+    padding: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--surface);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .vz-chip[class*="vz-tone-"] { background: var(--tone); color: var(--on-accent); }
+  button.vz-chip { cursor: pointer; box-shadow: var(--shadow-xs); transition: transform 90ms var(--ease-press), box-shadow 90ms var(--ease-press); }
+  button.vz-chip:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-sm); }
+  button.vz-chip:active,
+  button.vz-chip[aria-pressed="true"] { transform: translate(1px, 1px); box-shadow: none; }
+  button.vz-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  /* Panel */
+  .vz-panel {
+    --bar: var(--paper-2);
+    --bar-ink: var(--ink);
+    color: var(--ink);
+    background: var(--surface);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .vz-panel[class*="vz-tone-"] { --bar: var(--tone); --bar-ink: var(--on-accent); }
+  .vz-panel-bar {
+    display: flex;
+    align-items: center;
+    gap: --spacing(3);
+    height: 36px;
+    padding: 0 --spacing(3);
+    background: var(--bar);
+    color: var(--bar-ink);
+    border-bottom: var(--border-width) solid var(--line);
+  }
+  .vz-panel-dots { display: flex; gap: 6px; }
+  .vz-panel-dots i { width: 10px; height: 10px; border: var(--border-width) solid var(--bar-ink); border-radius: 2px; }
+  .vz-panel-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vz-panel-body { padding: --spacing(4); }
+
+  /* Highlight: one per headline */
+  .vz-highlight {
+    background: var(--tangerine);
+    color: var(--on-accent);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0 0.12em;
+    box-shadow: var(--shadow-sm);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vz-btn,
+    .vz-card,
+    .vz-chip { transition: none; }
+  }
+}

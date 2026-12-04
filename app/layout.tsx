@@ -1,10 +1,25 @@
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
+import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google'
 import { ClientLayout } from '@/components/ClientLayout'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import '@/styles/tailwind.css'
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  axes: ['opsz'],
+  variable: '--font-bricolage',
+  display: 'swap',
+})
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: {
@@ -37,9 +52,9 @@ const modeScript = `
   }
 
   function disableTransitionsTemporarily() {
-    document.documentElement.classList.add('[&_*]:!transition-none')
+    document.documentElement.classList.add('[&_*]:transition-none!')
     window.setTimeout(() => {
-      document.documentElement.classList.remove('[&_*]:!transition-none')
+      document.documentElement.classList.remove('[&_*]:transition-none!')
     }, 0)
   }
 
@@ -55,26 +70,23 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html className="h-full antialiased" lang="en">
+    <html
+      className={`${bricolage.variable} ${jetbrains.variable} h-full antialiased`}
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: Dark mode script */}
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
-      <body className="flex h-full flex-col bg-zinc-50 dark:bg-black">
-        <div className="fixed inset-0 flex justify-center sm:px-8">
-          <div className="flex w-full max-w-7xl lg:px-8">
-            <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20" />
-          </div>
-        </div>
-        <div className="relative">
-          <Header />
-          <main>
-            <ClientLayout>{children}</ClientLayout>
-            <SpeedInsights />
-            <Analytics />
-          </main>
-          <Footer />
-        </div>
+      <body className="vz-grid-bg flex min-h-full flex-col bg-paper text-ink">
+        <Header />
+        <main className="flex-1">
+          <ClientLayout>{children}</ClientLayout>
+          <SpeedInsights />
+          <Analytics />
+        </main>
+        <Footer />
       </body>
     </html>
   )

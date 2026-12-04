@@ -1,125 +1,67 @@
 import clsx from 'clsx'
 import Link from 'next/link'
-import type { ComponentProps, ElementType, ReactNode } from 'react'
-
-function ChevronRightIcon(props: ComponentProps<'svg'>) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M6.75 5.75 9.25 8l-2.5 2.25"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+import type { ElementType, ReactNode } from 'react'
+import { type Tone, toneClass } from '@/components/tone'
 
 type CardProps = {
+  /** Colour of the band on top. */
+  tone?: Tone
+  /** Mono uppercase line above the title, e.g. a date. */
+  eyebrow?: ReactNode
+  title: ReactNode
+  /** Heading level for the title. */
+  titleAs?: ElementType
+  /** Makes the whole card a link that lifts on hover and presses on click. */
+  href?: string
+  /** Opens the link in a new tab. */
+  external?: boolean
+  /** Chips or a call to action, under the text. */
+  footer?: ReactNode
+  /** The element for the card itself, e.g. `article` or `li`. */
   as?: ElementType
   className?: string
-  children: ReactNode
+  children?: ReactNode
 }
 
 export function Card({
+  tone,
+  eyebrow,
+  title,
+  titleAs: Title = 'h3',
+  href,
+  external = false,
+  footer,
   as: Component = 'div',
   className,
   children,
 }: CardProps) {
   return (
-    <Component
-      className={clsx(className, 'group relative flex flex-col items-start')}
-    >
-      {children}
-    </Component>
-  )
-}
-
-Card.Link = function CardLink({
-  children,
-  ...props
-}: { children: ReactNode } & ComponentProps<typeof Link>) {
-  return (
-    <>
-      <div className="absolute -inset-y-6 -inset-x-4 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
-      <Link {...props}>
-        <span className="absolute -inset-y-6 -inset-x-4 z-20 sm:-inset-x-6 sm:rounded-2xl" />
-        <span className="relative z-10">{children}</span>
-      </Link>
-    </>
-  )
-}
-
-Card.Title = function CardTitle({
-  as: Component = 'h2',
-  href,
-  children,
-}: {
-  as?: ElementType
-  href?: string
-  children: ReactNode
-}) {
-  return (
-    <Component className="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
-      {href ? <Card.Link href={href}>{children}</Card.Link> : children}
-    </Component>
-  )
-}
-
-Card.Description = function CardDescription({
-  children,
-}: {
-  children: ReactNode
-}) {
-  return (
-    <p className="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-      {children}
-    </p>
-  )
-}
-
-Card.Cta = function CardCta({ children }: { children: ReactNode }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative z-10 mt-4 flex items-center text-sm font-medium text-teal-500"
-    >
-      {children}
-      <ChevronRightIcon className="ml-1 h-4 w-4 stroke-current" />
-    </div>
-  )
-}
-
-Card.Eyebrow = function CardEyebrow({
-  as: Component = 'p',
-  decorate = false,
-  className,
-  children,
-  ...props
-}: {
-  as?: ElementType
-  decorate?: boolean
-  className?: string
-  children: ReactNode
-} & any) {
-  return (
-    <Component
-      className={clsx(
-        className,
-        'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500',
-        decorate && 'pl-3.5'
-      )}
-      {...props}
-    >
-      {decorate && (
-        <span
-          className="absolute inset-y-0 left-0 flex items-center"
-          aria-hidden="true"
-        >
-          <span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />
-        </span>
-      )}
-      {children}
+    <Component className={clsx('vz-card', toneClass(tone), className)}>
+      <div className="vz-card-band" aria-hidden="true" />
+      <div className="vz-card-body">
+        <Title className="text-title m-0">
+          {href ? (
+            <Link
+              href={href}
+              className="vz-card-link"
+              {...(external
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </Title>
+        {eyebrow ? (
+          <div className="vz-card-eyebrow text-label order-first">
+            {eyebrow}
+          </div>
+        ) : null}
+        {children ? <div className="vz-card-text">{children}</div> : null}
+        {footer ? <div className="vz-card-footer">{footer}</div> : null}
+      </div>
     </Component>
   )
 }

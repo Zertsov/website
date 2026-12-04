@@ -7,7 +7,5 @@ type ProseProps = {
 }
 
 export function Prose({ children, className }: ProseProps) {
-  return (
-    <div className={clsx(className, 'prose dark:prose-invert')}>{children}</div>
-  )
+  return <div className={clsx(className, 'prose')}>{children}</div>
 }

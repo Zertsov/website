@@ -1,0 +1,67 @@
+/* Article prose on the design system.
+   Unlayered on purpose: it must beat the typography plugin's own .prose rules. */
+  .prose {
+    --tw-prose-body: var(--ink-2);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-lead: var(--ink-2);
+    --tw-prose-links: var(--ink);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-counters: var(--ink-3);
+    --tw-prose-bullets: var(--ink);
+    --tw-prose-hr: var(--line);
+    --tw-prose-quotes: var(--ink);
+    --tw-prose-quote-borders: var(--line);
+    --tw-prose-captions: var(--ink-3);
+    --tw-prose-kbd: var(--ink);
+    --tw-prose-code: var(--ink);
+    --tw-prose-pre-code: var(--code-ink);
+    --tw-prose-pre-bg: var(--code-bg);
+    --tw-prose-th-borders: var(--line);
+    --tw-prose-td-borders: var(--line);
+    max-width: none;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .prose :where(h2, h3, h4):not(:where(.not-prose *)) { font-weight: 750; letter-spacing: -0.02em; }
+  .prose :where(h1):not(:where(.not-prose *)) { font-weight: 800; letter-spacing: -0.035em; }
+  .prose :where(a):not(:where(.not-prose *)) {
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: var(--tangerine);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+  .prose :where(a):not(:where(.not-prose *)):hover { background: var(--brand-soft); }
+  .prose :where(code):not(:where(pre *, .not-prose *)) {
+    font-weight: 500;
+    font-size: 0.875em;
+    background: var(--paper-2);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+  }
+  .prose :where(code):not(:where(pre *, .not-prose *))::before,
+  .prose :where(code):not(:where(pre *, .not-prose *))::after { content: none; }
+  .prose :where(pre):not(:where(.not-prose *)) {
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .prose :where(blockquote):not(:where(.not-prose *)) {
+    font-style: normal;
+    font-weight: 500;
+    background: var(--paper-2);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0.75em 1.25em;
+  }
+  .prose :where(blockquote p:first-of-type):not(:where(.not-prose *))::before,
+  .prose :where(blockquote p:last-of-type):not(:where(.not-prose *))::after { content: none; }
+  .prose :where(hr):not(:where(.not-prose *)) { border-top-width: var(--border-width); }
+  .prose :where(thead):not(:where(.not-prose *)) { border-bottom-width: var(--border-width); }
+  .prose :where(img):not(:where(.not-prose *)) {
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }

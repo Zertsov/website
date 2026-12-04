@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { ComponentProps } from 'react'
 
 import { Container } from '@/components/Container'
+import { Panel } from '@/components/Panel'
 import { GitHubIcon, LinkedInIcon, TwitterIcon } from '@/components/SocialIcons'
 import portraitImage from '@/images/photos/bucket.jpg'
 
@@ -27,10 +28,10 @@ function SocialLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex text-sm font-medium transition group text-zinc-800 hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+        className="vz-btn vz-btn-ghost w-full justify-start"
       >
-        <Icon className="flex-none w-6 h-6 transition fill-zinc-500 group-hover:fill-teal-500" />
-        <span className="ml-4">{children}</span>
+        <Icon className="h-5 w-5 flex-none fill-current" />
+        <span className="ml-2">{children}</span>
       </Link>
     </li>
   )
@@ -54,10 +55,9 @@ function Introduction() {
 
   return (
     <div className="lg:order-first lg:row-span-2">
-      <h1 className="text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-5xl">
-        Hey, I&apos;m Mitch
-      </h1>
-      <div className="mt-6 text-base space-y-7 text-zinc-600 dark:text-zinc-400">
+      <p className="text-label text-ink-3">About</p>
+      <h1 className="text-display mt-3 text-ink">Hey, I&apos;m Mitch</h1>
+      <div className="mt-6 space-y-6 text-[17px] leading-relaxed text-ink-2">
         <p>
           I&apos;ve been getting in trouble with computers since I was a kid,
           from breaking my dad&apos;s old Gateway tower at the office trying to
@@ -82,32 +82,29 @@ function Introduction() {
 function SocialLinks() {
   return (
     <div className="lg:pl-20">
-      <ul>
-        <SocialLink href="https://twitter.com/voz_dev" icon={TwitterIcon}>
-          Follow on Twitter
-        </SocialLink>
-        <SocialLink
-          href="https://github.com/Zertsov"
-          icon={GitHubIcon}
-          className="mt-4"
-        >
-          Follow on GitHub
-        </SocialLink>
-        <SocialLink
-          href="https://www.linkedin.com/in/mitch-vostrez/"
-          icon={LinkedInIcon}
-          className="mt-4"
-        >
-          Follow on LinkedIn
-        </SocialLink>
-        <SocialLink
-          href="mailto:mitch@voz.dev"
-          icon={MailIcon}
-          className="pt-8 mt-8 border-t border-zinc-100 dark:border-zinc-700/40"
-        >
-          mitch@voz.dev
-        </SocialLink>
-      </ul>
+      <Panel title="Elsewhere" titleAs="h2" tone="bubblegum">
+        <ul className="grid gap-1">
+          <SocialLink href="https://twitter.com/voz_dev" icon={TwitterIcon}>
+            Follow on Twitter
+          </SocialLink>
+          <SocialLink href="https://github.com/Zertsov" icon={GitHubIcon}>
+            Follow on GitHub
+          </SocialLink>
+          <SocialLink
+            href="https://www.linkedin.com/in/mitch-vostrez/"
+            icon={LinkedInIcon}
+          >
+            Follow on LinkedIn
+          </SocialLink>
+          <SocialLink
+            href="mailto:mitch@voz.dev"
+            icon={MailIcon}
+            className="mt-2 border-t-2 border-line pt-3"
+          >
+            mitch@voz.dev
+          </SocialLink>
+        </ul>
+      </Panel>
     </div>
   )
 }
@@ -119,7 +116,7 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <Container className="mt-16 sm:mt-32">
+    <Container className="mt-12 sm:mt-20">
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <div className="lg:pl-20">
           <div className="max-w-xs px-2.5 lg:max-w-none">
@@ -127,7 +124,7 @@ export default function About() {
               src={portraitImage}
               alt=""
               sizes="(min-width: 1024px) 32rem, 20rem"
-              className="object-cover aspect-square rotate-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800"
+              className="aspect-square rotate-2 rounded-lg border-2 border-line bg-paper-2 object-cover shadow-lg"
             />
           </div>
         </div>
