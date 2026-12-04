@@ -63,7 +63,7 @@
     border: var(--border-width) solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
-    overflow: hidden;
+    overflow: clip; /* not hidden: hidden would stop position: sticky inside the card */
     transition: transform 90ms var(--ease-press), box-shadow 90ms var(--ease-press);
   }
   .vz-card-band { height: 12px; flex: none; background: var(--tone, var(--paper-2)); border-bottom: var(--border-width) solid var(--line); }
@@ -143,6 +143,28 @@
     box-shadow: var(--shadow-sm);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+
+  /* Table of contents links ("On this page"). The bar takes the panel's tone. */
+  .vz-toc-link {
+    display: block;
+    padding: 4px 8px;
+    border-left: 3px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .vz-toc-link:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .vz-toc-link[aria-current] {
+    border-left-color: var(--tone, var(--brand));
+    background: var(--hover);
+    color: var(--ink);
+    font-weight: 650;
   }
 
   @media (prefers-reduced-motion: reduce) {

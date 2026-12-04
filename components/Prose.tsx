@@ -1,11 +1,6 @@
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 
-type ProseProps = {
-  children: ReactNode
-  className?: string
-}
-
-export function Prose({ children, className }: ProseProps) {
-  return <div className={clsx(className, 'prose')}>{children}</div>
+export function Prose({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={clsx(className, 'prose')} />
 }

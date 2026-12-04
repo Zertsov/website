@@ -1,10 +1,12 @@
 'use client'
+import clsx from 'clsx'
 import { ArrowLeft } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/Button'
-import { Container } from '@/components/Container'
 import { Prose } from '@/components/Prose'
+import { TableOfContents } from '@/components/TableOfContents'
+import { toneClass, toneForArticle } from '@/components/tone'
 import { formatDate } from '@/lib/formatDate'
 
 type ArticleMeta = {
@@ -28,14 +30,16 @@ export function ArticleLayout({
   previousPathname,
 }: ArticleLayoutProps) {
   const router = useRouter()
+  const pathname = usePathname()
+  const tone = toneForArticle({ slug: pathname.replace(/^\/articles\//, '') })
 
   if (isRssFeed) {
     return children
   }
 
   return (
-    <Container className="mt-10 sm:mt-16">
-      <div className="mx-auto max-w-3xl">
+    <div className="mt-10 w-full px-4 sm:mt-16 sm:px-8">
+      <div className="vz-article-frame">
         {previousPathname ? (
           <Button
             size="sm"
@@ -60,22 +64,33 @@ export function ArticleLayout({
             All articles
           </Button>
         )}
-        <article className="vz-card vz-tone-sky shadow-lg">
-          <div className="vz-card-band" aria-hidden="true" />
-          <div className="px-6 py-8 sm:px-12 sm:py-12">
-            <header className="flex flex-col">
-              <h1 className="text-display mt-3 text-ink">{meta.title}</h1>
-              <time
-                dateTime={meta.date}
-                className="order-first text-label text-ink-3"
-              >
-                {formatDate(meta.date)}
-              </time>
-            </header>
-            <Prose className="mt-6">{children}</Prose>
+        <div className="vz-article-grid">
+          <article className={clsx('vz-card shadow-lg', toneClass(tone))}>
+            <div className="vz-card-band" aria-hidden="true" />
+            <div className="vz-article">
+              <header className="flex flex-col">
+                <h1 className="text-display mt-3 text-ink">{meta.title}</h1>
+                <time
+                  dateTime={meta.date}
+                  className="order-first text-label text-ink-3"
+                >
+                  {formatDate(meta.date)}
+                </time>
+              </header>
+              <Prose id="article-body" className="mt-6">
+                {children}
+              </Prose>
+            </div>
+          </article>
+          <div className="vz-toc-rail">
+            <TableOfContents
+              key={pathname}
+              contentId="article-body"
+              tone={tone}
+            />
           </div>
-        </article>
+        </div>
       </div>
-    </Container>
+    </div>
   )
 }

@@ -65,3 +65,164 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
   }
+
+/* Article page. The card is up to 72rem wide and the text keeps one measure,
+   centered in the card; full-width sections (vz-scrolly) use the whole card.
+   On wide screens "On this page" sits in a rail to the right of the card, and
+   the card and rail are centered together, so the card sits left of center. */
+.vz-article-frame {
+  --rail: 17rem;
+  --rail-gap: 2rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.vz-toc-rail {
+  display: none;
+}
+@media (min-width: 80rem) {
+  .vz-article-frame {
+    max-width: calc(72rem + var(--rail-gap) + var(--rail));
+  }
+  .vz-article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+    gap: var(--rail-gap);
+  }
+  .vz-article-grid > article {
+    align-self: start;
+  }
+  .vz-toc-rail {
+    display: block;
+  }
+}
+.vz-toc {
+  position: sticky;
+  top: 6rem;
+}
+.vz-toc .vz-panel-body {
+  max-height: calc(100vh - 11rem);
+  overflow-y: auto;
+}
+.vz-article {
+  --measure: 40rem;
+  --card-pad: 1.5rem;
+  padding: 2rem var(--card-pad);
+}
+@media (min-width: 640px) {
+  .vz-article {
+    --card-pad: 3rem;
+    padding-block: 3rem;
+  }
+}
+.vz-article > header,
+.vz-article .prose > * {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.vz-article .prose > .vz-scrolly {
+  max-width: none;
+  margin-inline: calc(-1 * var(--card-pad));
+  margin-block: 2.5em;
+  padding: 2.5rem var(--card-pad);
+  background: var(--paper-2);
+  border-block: var(--border-width) solid var(--line);
+}
+.vz-scrolly-step {
+  border-left: 3px solid transparent;
+  padding-left: 1.25rem;
+  margin-left: -1.25rem;
+  transition: border-color 150ms var(--ease-press);
+}
+.vz-scrolly-step[data-active] {
+  border-left-color: var(--tone, var(--brand));
+}
+@media (min-width: 1024px) {
+  /* Room after the last step, so it can reach the middle of the screen. */
+  .vz-scrolly-steps {
+    padding-bottom: 30vh;
+  }
+}
+.vz-scrolly-step > :first-child {
+  margin-top: 0;
+}
+/* Steps share the row with the figure: a smaller code face fits ~50 columns. */
+.vz-scrolly-step pre {
+  font-size: 13px;
+  padding-inline: 12px;
+}
+
+/* Sequence diagrams inside scrolly figures. */
+.vz-seq {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.vz-seq-lifeline {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+}
+.vz-seq-actor {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: var(--border-width);
+}
+.vz-seq-actor-text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+}
+.vz-seq-arrow {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.vz-seq-head {
+  fill: var(--line);
+}
+.vz-seq-label rect {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.vz-seq-label text {
+  fill: var(--ink);
+}
+.vz-seq-step {
+  transition: opacity 200ms var(--ease-press);
+}
+.vz-seq-step[data-state='todo'] {
+  opacity: 0.18;
+}
+.vz-seq-step[data-state='active'] .vz-seq-label rect {
+  fill: var(--tone, var(--brand));
+  stroke-width: 2;
+}
+.vz-seq-step[data-state='active'] .vz-seq-label text {
+  fill: var(--on-accent);
+  font-weight: 700;
+}
+.vz-seq-step[data-state='active'] .vz-seq-arrow {
+  stroke-width: 3;
+}
+.vz-seq-caption {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-top: var(--border-width) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vz-scrolly-step,
+  .vz-seq-step {
+    transition: none;
+  }
+}
+
+/* Anchor targets land below the sticky header. */
+.prose :where(h2, h3)[id] {
+  scroll-margin-top: 6rem;
+}

@@ -15,7 +15,7 @@ const withMDX = createMDX({
   extension: /\.mdx?$/,
   options: {
     remarkPlugins: ['remark-gfm'],
-    rehypePlugins: ['@mapbox/rehype-prism'],
+    rehypePlugins: ['rehype-slug', '@mapbox/rehype-prism'],
   },
 })
 
