@@ -41,9 +41,8 @@ export default function Uses() {
     <SimpleLayout eyebrow="Uses" title="Stuff I use">
       <div className="space-y-16">
         <ToolsSection title="Workstation">
-          <Tool title="16” MacBook Pro, M1 Max, 32GB RAM (2021)">
-            I&apos;ve always used Macs for work, and my current work machine is
-            no exception.
+          <Tool title="MacBook Pro">
+            I&apos;ve always used Macs for work, and that hasn&apos;t changed.
           </Tool>
           <Tool title="Apple Magic Trackpad">
             Almost everything Apple makes has great quality, with the exception
@@ -53,19 +52,25 @@ export default function Uses() {
           </Tool>
         </ToolsSection>
         <ToolsSection title="Development tools">
-          <Tool title="VS Code">
-            The extension tooling cannot be beat in VS Code, and due to working
-            on multiple languages (and tools) daily, it makes my life
-            immeasurably easier. Plus, having vim bindings in my nice editor
-            makes me feel smart.
+          <Tool title="Neovim" href="https://neovim.io">
+            The editor I use the most by far. I spent years using vim bindings
+            inside other editors, and at some point I dropped the other editors.
+            I haven&apos;t opened VS Code or Cursor in ages.
           </Tool>
-          <Tool title="Cursor">
-            Hard to ignore AI tooling nowadays, and using Cursor keeps me up to
-            date on how AI helpers are evolving day after day.
-          </Tool>
-          <Tool title="iTerm2">
-            I don&apos;t remember the reason I started using this but it&apos;s
-            been my main terminal emulator since college.
+          <Tool title="Herdr" href="https://herdr.dev">
+            Herdr has fully replaced iTerm2 for me. It&apos;s where my terminals
+            and coding agents live. I&apos;ve customized it a fair bit: a
+            sidebar that groups tabs by space with their git and PR state, an
+            inbox for agents that need me, a PRs panel, and tmux-style keys.{' '}
+            <a
+              href="https://github.com/Zertsov/herdr-mods"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 font-semibold text-ink underline decoration-tangerine decoration-[3px] underline-offset-[3px]"
+            >
+              My Herdr mods are on GitHub
+            </a>
+            .
           </Tool>
           <Tool title="Arc Browser">
             I tend to have issues with very distracting tools, so the ability to
