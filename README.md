@@ -55,6 +55,21 @@ These work in any article without an import (they are registered in
 Leave a blank line after an opening tag and before a closing tag, so the
 markdown between them is parsed as markdown.
 
+### Code blocks
+
+Code is highlighted at build time with Shiki. Options go after the language on
+the opening fence, in any combination:
+
+| Option | Effect |
+| --- | --- |
+| `title="lib/auth.ts"` | A filename bar above the block |
+| `{2,4-6}` | Highlight those lines |
+| `/word/` | Highlight every match of `word` |
+| `showLineNumbers` | Number the lines |
+| `caption="…"` | A line of text under the block |
+
+Colours and the look of each option are in `styles/code.css`.
+
 ### Interactive figures
 
 Put a figure that belongs to one article next to its `index.mdx` and import it

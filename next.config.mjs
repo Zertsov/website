@@ -1,4 +1,13 @@
 import createMDX from '@next/mdx'
+import { createCssVariablesTheme } from 'shiki'
+
+// Code colours come from CSS variables (styles/code.css), so highlighting
+// follows the design tokens instead of a fixed Shiki theme.
+const codeTheme = createCssVariablesTheme({
+  name: 'voz',
+  variablePrefix: '--shiki-',
+  fontStyle: true,
+})
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -24,7 +33,18 @@ const withMDX = createMDX({
       // Exports each file's YAML frontmatter as `meta`.
       ['remark-mdx-frontmatter', { name: 'meta' }],
     ],
-    rehypePlugins: ['rehype-slug', '@mapbox/rehype-prism'],
+    rehypePlugins: [
+      'rehype-slug',
+      [
+        'rehype-pretty-code',
+        {
+          theme: codeTheme,
+          keepBackground: false,
+          bypassInlineCode: true,
+          defaultLang: { block: 'plaintext' },
+        },
+      ],
+    ],
   },
 })
 

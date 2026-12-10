@@ -1,0 +1,70 @@
+---
+title: Code block demo
+description: A draft that shows what code fences can do. Only visible in dev.
+date: 2026-12-09
+tags: [demo]
+draft: true
+---
+
+## Plain fence
+
+```ts
+type Client = { id: string; redirectUris: string[] }
+
+export async function fetchClient(url: string): Promise<Client> {
+  const res = await fetch(url, { redirect: 'error' })
+  if (!res.ok) throw new Error(`Bad status: ${res.status}`)
+  return res.json() // trust nothing yet
+}
+```
+
+## Title and highlighted lines
+
+````md
+```ts title="lib/redirect.ts" {4-5}
+````
+
+```ts title="lib/redirect.ts" {4-5}
+export function matches(registered: URL, requested: URL) {
+  if (registered.protocol !== requested.protocol) return false
+  if (registered.hostname !== requested.hostname) return false
+  // Loopback: any port is allowed (RFC 8252 §7.3).
+  if (isLoopback(registered.hostname)) return registered.pathname === requested.pathname
+  return registered.href === requested.href
+}
+```
+
+## Highlighted words and line numbers
+
+````md
+```json /client_id/ showLineNumbers
+````
+
+```json /client_id/ showLineNumbers
+{
+  "client_id": "https://claude.ai/oauth/claude-code-client-metadata",
+  "client_name": "Claude Code",
+  "redirect_uris": ["http://localhost/callback"],
+  "token_endpoint_auth_method": "none"
+}
+```
+
+## Caption
+
+```bash caption="Fetch a metadata document by hand."
+curl -s https://claude.ai/oauth/claude-code-client-metadata | jq .client_name
+```
+
+## HTTP and no language
+
+```http
+POST /oauth/token
+Host: auth.example.com
+Content-Type: application/x-www-form-urlencoded
+
+client_id=CLIENT_ID&code=AUTH_CODE
+```
+
+```
+no language: plain text, same frame
+```

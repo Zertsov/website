@@ -148,7 +148,9 @@
 /* Steps share the row with the figure: a smaller code face fits ~50 columns. */
 .vz-scrolly-step pre {
   font-size: 13px;
-  padding-inline: 12px;
+}
+.vz-scrolly-step pre[data-language] {
+  --code-pad: 12px;
 }
 
 /* Sequence diagrams inside scrolly figures. */

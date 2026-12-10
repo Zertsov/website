@@ -3,7 +3,7 @@
 @import "./tokens.css";
 @import "./components.css";
 @import "./prose.css";
-@import "./prism.css";
+@import "./code.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

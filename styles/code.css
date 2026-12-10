@@ -1,0 +1,83 @@
+/* Code blocks. Highlighting is Shiki via rehype-pretty-code (next.config.mjs),
+   with a CSS-variables theme: the colours below are the whole theme. The code
+   background is dark in both colour schemes.
+
+   Fence options:  ```ts title="auth.ts" {2,4-6} /word/ showLineNumbers  */
+.prose pre[data-language] {
+  --code-pad: 1.15em;
+  --shiki-foreground: var(--code-ink);
+  --shiki-background: var(--code-bg);
+  --shiki-token-keyword: var(--sky);
+  --shiki-token-function: var(--bubblegum);
+  --shiki-token-string: var(--lime);
+  --shiki-token-string-expression: var(--lime);
+  --shiki-token-constant: var(--lemon);
+  --shiki-token-parameter: var(--code-ink);
+  --shiki-token-comment: var(--code-muted);
+  --shiki-token-punctuation: var(--code-muted);
+  --shiki-token-link: var(--sky);
+  --shiki-token-inserted: var(--lime);
+  --shiki-token-deleted: var(--tangerine);
+  --shiki-token-changed: var(--lemon);
+  /* Lines carry the side padding, so a highlighted line reaches both edges. */
+  padding-inline: 0;
+}
+.prose pre[data-language] > code {
+  min-width: 100%;
+  width: max-content;
+}
+.prose pre[data-language] [data-line] {
+  padding-inline: var(--code-pad);
+  border-left: 3px solid transparent;
+}
+
+/* {2,4-6}: highlighted lines */
+.prose pre[data-language] [data-highlighted-line] {
+  background: color-mix(in srgb, var(--code-ink) 12%, transparent);
+  border-left-color: var(--tone, var(--brand));
+}
+
+/* /word/: highlighted text */
+.prose pre[data-language] [data-highlighted-chars] {
+  background: color-mix(in srgb, var(--lemon) 28%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lemon) 28%, transparent);
+  border-radius: 2px;
+}
+
+/* showLineNumbers */
+.prose code[data-line-numbers] {
+  counter-reset: line;
+}
+.prose code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5em;
+  margin-right: 1.25em;
+  text-align: right;
+  color: var(--code-muted);
+}
+
+/* title="…": a bar on top of the block; caption="…": text under it */
+.prose [data-rehype-pretty-code-title] {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: var(--border-width) solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.prose [data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.prose [data-rehype-pretty-code-caption] {
+  margin-top: 0.75rem;
+  font-size: 14px;
+  color: var(--ink-3);
+}
