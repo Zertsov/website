@@ -1,19 +1,9 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-
-export const meta = {
-  author: 'Mitch Vostrez',
-  date: '2025-09-09',
-  title: 'Keeping notes in your branches',
-  description: 'I often need to take notes while working on a branch, but don\'t want those notes committed. Here\'s how I do it',
-  tags: ['git']
-}
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-}
-
-export default (props) => <ArticleLayout meta={meta} {...props} />
+---
+title: "Keeping notes in your branches"
+description: "I often need to take notes while working on a branch, but don't want those notes committed. Here's how I do it"
+date: 2025-09-09
+tags: [git]
+---
 
 When I’m debugging or exploring an issue, I often need quick, localized notes. Traditional note-taking apps like Notion work well for planning and long-term organization, but they don’t fit my workflow when I’m deep in the editor. I want notes tied directly to the branch I’m working on—without committing them to the repo or upstream.
 

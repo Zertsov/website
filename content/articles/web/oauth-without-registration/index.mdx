@@ -1,22 +1,11 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-import { Scrolly, Step } from '@/components/Scrolly'
-import { CimdFlow } from '@/components/figures/CimdFlow'
+---
+title: "OAuth without registration: Client ID Metadata Documents"
+description: "Why AI agents broke the \"register your app first\" step of OAuth, how a client ID that is just a URL fixes it, and what I learned shipping it."
+date: 2026-12-04
+tags: [oauth, mcp, security]
+---
 
-export const meta = {
-  author: 'Mitch Vostrez',
-  date: '2026-12-04',
-  title: 'OAuth without registration: Client ID Metadata Documents',
-  description:
-    'Why AI agents broke the "register your app first" step of OAuth, how a client ID that is just a URL fixes it, and what I learned shipping it.',
-  tags: ['oauth', 'mcp', 'security'],
-}
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-}
-
-export default (props) => <ArticleLayout meta={meta} {...props} />
+import { CimdFlow } from './CimdFlow'
 
 In [How OAuth works](/articles/web/how-oauth-works) I skipped right past a step that every example
 quietly depends on: before my meeting planner could talk to Google, I went to a console, registered

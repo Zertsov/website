@@ -1,4 +1,4 @@
-import type { ArticleMeta } from '@/lib/getAllArticles'
+import type { ArticleMeta } from '@/lib/articles'
 
 /** Accent fills from the design system. Text on a tone is always `on-accent`. */
 export const TONES = [

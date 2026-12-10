@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import { type ArticleMeta, getAllArticles } from '@/lib/getAllArticles'
+import { type ArticleMeta, getAllArticles } from '@/lib/articles'
 import { ArticlesList } from './ArticlesList'
 
 export const metadata: Metadata = {

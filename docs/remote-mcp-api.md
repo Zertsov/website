@@ -11,7 +11,7 @@ This project now exposes a tiny JSON API and a matching set of MCP-aware endpoin
 | `/api/mcp/tools` | `GET` | List Tool descriptors that adhere to the MCP schema. |
 | `/api/mcp/run` | `POST` | Invoke a tool and receive MCP-compatible content. |
 | `/api/articles` | `GET` | List all available articles with metadata. |
-| `/api/articles/[slug]` | `GET` | Get a specific article as markdown by slug. |
+| `/api/articles/[category]/[slug]` | `GET` | Get a specific article (metadata plus markdown) by slug. |
 
 ## JSON example
 

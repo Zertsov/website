@@ -1,19 +1,9 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-
-export const meta = {
-  author: 'Mitch Vostrez',
-  date: '2025-09-19',
-  title: 'AI is better with git worktrees',
-  description: 'Modern development leans on AI. Worktrees let every branch live in its own folder so agents and humans can move in parallel.',
-  tags: ['ai', 'git']
-}
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-}
-
-export default (props) => <ArticleLayout meta={meta} {...props} />
+---
+title: "AI is better with git worktrees"
+description: "Modern development leans on AI. Worktrees let every branch live in its own folder so agents and humans can move in parallel."
+date: 2025-09-19
+tags: [ai, git]
+---
 
 Lately I've been leaning on AI pair programming to move faster. When Codex landed I suddenly
 wanted to explore several feature ideas at once: let one agent rethink the layout, another

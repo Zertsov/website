@@ -1,20 +1,9 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-
-export const meta = {
-  author: 'Mitch Vostrez',
-  date: '2025-10-30',
-  title: 'How OAuth works (with real-world examples)',
-  description:
-    'A practical walkthrough of OAuth: the main actors, the authorization code flow, and how access and refresh tokens keep the party going.',
-  tags: ['oauth', 'security', 'web'],
-}
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-}
-
-export default (props) => <ArticleLayout meta={meta} {...props} />
+---
+title: "How OAuth works (with real-world examples)"
+description: "A practical walkthrough of OAuth: the main actors, the authorization code flow, and how access and refresh tokens keep the party going."
+date: 2025-10-30
+tags: [oauth, security, web]
+---
 
 Lately I've been working on some things related to API keys and OAuth. While API keys are (normally) straightforward,
 every time I have to work with OAuth, I remember trying to learn about it for the first time, and how confusing it was.

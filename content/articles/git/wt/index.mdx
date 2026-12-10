@@ -1,20 +1,9 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-
-export const meta = {
-  author: 'Mitch Vostrez',
-  date: '2025-10-21',
-  title: 'A tiny wt helper for git worktrees',
-  description:
-    'A shell function that wraps git worktree so I can spin up, list, and clean worktrees without thinking about paths.',
-  tags: ['git', 'shell']
-}
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-}
-
-export default (props) => <ArticleLayout meta={meta} {...props} />
+---
+title: "A tiny wt helper for git worktrees"
+description: "A shell function that wraps git worktree so I can spin up, list, and clean worktrees without thinking about paths."
+date: 2025-10-21
+tags: [git, shell]
+---
 
 `git worktree` is powerful—and a little clunky. I use it constantly, so I wrapped the day‑to‑day
 into a tiny shell function named `wt`. Think of it as a small command palette for worktrees:

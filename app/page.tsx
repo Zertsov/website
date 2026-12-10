@@ -15,8 +15,8 @@ import image2 from '@/images/photos/kelceJersey.jpg'
 import image5 from '@/images/photos/sandmanwedding.jpg'
 import image3 from '@/images/photos/siblings.jpg'
 import image4 from '@/images/photos/waterfall.jpg'
+import { type ArticleMeta, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
-import { type ArticleMeta, getAllArticles } from '@/lib/getAllArticles'
 
 const SOCIAL_LINKS = [
   {

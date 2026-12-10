@@ -20,6 +20,56 @@ pnpm dev
 
 Finally, open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
 
+## Writing an article
+
+Each article is a folder in `content/articles/<category>/<slug>/` with an
+`index.mdx`. The folder path is the URL: `content/articles/web/my-post/index.mdx`
+is served at `/articles/web/my-post`. There is nothing else to register.
+
+```mdx
+---
+title: My post
+description: One or two sentences for the article list and link previews.
+date: 2026-12-09
+tags: [oauth, security]
+draft: true
+---
+
+Start writing. Headings from `##` down feed the table of contents.
+```
+
+- `title`, `description` and `date` are required; the build fails without them.
+- `draft: true` shows the post in `pnpm dev` and leaves it out of production.
+- The category sets the colour band (`components/tone.ts`).
+
+### Components
+
+These work in any article without an import (they are registered in
+`mdx-components.tsx`):
+
+- `<Callout kind="note | tip | warning | idea" title="…">`: an aside.
+- `<Disclosure title="…">`: collapsed detail.
+- `<Scrolly figure={<MyFigure />}>` with `<Step>` children: prose steps beside
+  a sticky figure. The figure reads the current step with `useScrollyStep()`.
+
+Leave a blank line after an opening tag and before a closing tag, so the
+markdown between them is parsed as markdown.
+
+### Interactive figures
+
+Put a figure that belongs to one article next to its `index.mdx` and import it
+there. Anything interactive or animated needs `'use client'` at the top.
+
+```mdx
+import { CimdFlow } from './CimdFlow'
+
+<Scrolly figure={<CimdFlow />}>
+```
+
+`content/articles/web/oauth-without-registration/` is a worked example. Move a
+component to `components/` and register it in `mdx-components.tsx` once a
+second article needs it.
+
 ## Learn more
 
 To learn more about the technologies used in this site template, see the following resources:

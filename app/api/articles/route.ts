@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getAllArticles } from '@/lib/getAllArticles'
+import { getAllArticles } from '@/lib/articles'
 
 export async function GET() {
   try {

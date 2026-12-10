@@ -4,8 +4,8 @@ import { useMemo, useState } from 'react'
 import { Card } from '@/components/Card'
 import { Chip } from '@/components/Chip'
 import { toneForArticle } from '@/components/tone'
+import type { ArticleMeta } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
-import type { ArticleMeta } from '@/lib/getAllArticles'
 
 type ArticlesListProps = {
   articles: ArticleMeta[]
